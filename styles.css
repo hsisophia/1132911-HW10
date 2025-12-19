@@ -1,0 +1,82 @@
+:root {
+    --bg: #0f172a;
+    --wood: #3e2723;
+    --felt: #1b5e20;
+    /* 核心設定：1.5秒極慢速翻轉 */
+    --flip-duration: 1.5s; 
+}
+
+body {
+    margin: 0; background-color: var(--bg); color: #f1f5f9;
+    font-family: 'Inter', sans-serif; display: flex; flex-direction: column; align-items: center;
+}
+
+.app-header {
+    width: 100%; background: rgba(15, 23, 42, 0.9); padding: 15px 0;
+    text-align: center; border-bottom: 2px solid #334155; backdrop-filter: blur(10px);
+}
+.v-tag { color: #38bdf8; font-size: 0.7rem; letter-spacing: 1px; }
+
+.game-container { display: flex; gap: 50px; padding: 40px; align-items: flex-start; }
+.hud { width: 200px; display: flex; flex-direction: column; gap: 15px; }
+
+.hud-item {
+    background: rgba(255,255,255,0.05); padding: 15px; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+.label { font-size: 0.7rem; color: #64748b; font-weight: bold; }
+.value { font-size: 1.1rem; margin-top: 5px; font-weight: 600; }
+
+/* 棋盤視角與寬度修正 [cite: 19, 21-22] */
+#board {
+    display: grid; grid-template-columns: repeat(8, 62px); grid-template-rows: repeat(8, 62px);
+    gap: 5px; background-color: #06402b; padding: 15px;
+    border: 12px solid var(--wood); border-radius: 10px;
+    width: fit-content; /* 修正過寬問題 */
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+    transform: perspective(1000px) rotateX(15deg);
+}
+
+.cell {
+    width: 62px; height: 62px; background-color: var(--felt);
+    display: flex; justify-content: center; align-items: center;
+    position: relative; box-shadow: inset 2px 2px 6px rgba(0,0,0,0.4);
+}
+
+/* 提示數字 */
+.hint-count { font-weight: 800; color: rgba(255,255,255,0.15); font-size: 1.3rem; pointer-events: none; }
+
+/* --- 核心：3D 物理棋子 --- */
+.piece-container {
+    width: 54px; height: 54px; position: relative;
+    transform-style: preserve-3d;
+    /* 1.5s 慢速旋轉搭配平滑曲線 */
+    transition: transform var(--flip-duration) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 翻轉類別：旋轉 180 度 */
+.is-white { transform: rotateY(180deg); }
+
+.side {
+    position: absolute; width: 100%; height: 100%; border-radius: 50%;
+    backface-visibility: hidden;
+}
+
+.side.black {
+    background: radial-gradient(circle at 35% 35%, #444, #000);
+    box-shadow: 0 5px 12px rgba(0,0,0,0.5);
+}
+
+.side.white {
+    background: radial-gradient(circle at 35% 35%, #fff, #cbd5e1);
+    transform: rotateY(180deg);
+    box-shadow: 0 -5px 12px rgba(0,0,0,0.4);
+}
+
+.btn-action {
+    background: #ef4444; color: white; border: none; padding: 12px;
+    border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s;
+}
+.btn-action:hover { background: #dc2626; transform: scale(1.05); }
+
+.app-footer { margin-top: auto; padding: 30px; color: #475569; font-size: 0.8rem; }

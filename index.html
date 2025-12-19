@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1132911-HW10</title> 
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-container">
+            <h1>OTHELLO <span class="v-tag">3D MASTER</span></h1>
+            <div class="user-id">1132911-HW10</div>
+        </div>
+    </header>
+
+    <main class="game-container">
+        <div class="hud">
+            <div class="hud-item">
+                <span class="label">STATUS</span>
+                <div id="status" class="value">黑棋 (玩家)</div>
+            </div>
+            
+            <div class="hud-item">
+                <span class="label">AI LEVEL</span>
+                <select id="ai-level" class="styled-select">
+                    <option value="basic">基本棋力 (最大化)</option>
+                    <option value="advanced" selected>進階棋力 (權重矩陣)</option>
+                </select>
+            </div>
+
+            <div class="hud-item score-view">
+                <div class="score-line b-team">黑棋: <span id="black-score">2</span></div>
+                <div class="score-line w-team">白棋: <span id="white-score">2</span></div>
+            </div>
+
+            <button class="btn-action restart" onclick="resetGame()">重新開始</button>
+        </div>
+
+        <section class="board-perspective">
+            <div id="board"></div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2025 - ASP.NET Core MVC Layout | 1132911</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
